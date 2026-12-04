@@ -5,18 +5,18 @@
 No Windows, usando MinGW-w64:
 
 ```bash
-g++ -std=c++17 -Wall -Wextra -pedantic main.cpp -o bomberman.exe
+g++ -std=c++17 -Wall -Wextra -pedantic main.cpp jogo.cpp -o bomberman.exe
 bomberman.exe
 ```
 
 No Linux:
 
 ```bash
-g++ -std=c++17 -Wall -Wextra -pedantic main.cpp -o bomberman
+g++ -std=c++17 -Wall -Wextra -pedantic main.cpp jogo.cpp -o bomberman
 ./bomberman
 ```
 
-Os arquivos `mapa1.txt`, `mapa2.txt` e assim por diante devem estar na mesma pasta do executável. O arquivo `historico.csv` é criado automaticamente ao final de uma partida.
+Os arquivos `main.cpp` e `jogo.cpp`, além de `mapa1.txt`, `mapa2.txt` e assim por diante devem estar na mesma pasta do executável. O arquivo `historico.csv` é criado automaticamente ao final de uma partida.
 
 ## Regras e controles
 

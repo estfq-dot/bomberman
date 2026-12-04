@@ -20,9 +20,9 @@ Os arquivos `main.cpp` e `jogo.cpp`, além de `mapa1.txt`, `mapa2.txt` e assim p
 
 ## Regras e controles
 
-O jogador 1 usa `W`, `A`, `S`, `D` para se mover e `F` para colocar bomba. O jogador 2 usa as setas e `ENTER` para colocar bomba. `P` pausa ou retoma a partida e `ESC` abandona a partida.
+O jogador 1 usa `W`, `A`, `S`, `D` para se mover, `F` para colocar bomba e `G` para criar uma parede temporária à frente. O jogador 2 usa as setas, `ENTER` para colocar bomba e `SHIFT` para criar uma parede temporária à frente. `P` pausa ou retoma a partida e `ESC` abandona a partida.
 
-As bombas explodem após 3 segundos, têm alcance de 2 células em cruz e geram chamas durante 500 ms. Cada jogador pode manter até 3 bombas ativas. A partida possui até 3 rodadas e termina quando um jogador vence 2 rodadas ou quando as 3 rodadas terminam.
+As bombas explodem após 3 segundos, têm alcance de 2 células em cruz e geram chamas durante 500 ms. Cada jogador pode manter até 3 bombas ativas e até 3 paredes temporárias simultâneas. Cada parede dura 5 segundos, bloqueia jogadores e explosões, e depois desaparece. A partida possui até 3 rodadas e termina quando um jogador vence 2 rodadas ou quando as 3 rodadas terminam.
 
 ## Tabela de tempos
 
@@ -42,6 +42,7 @@ O tempo da partida salvo no histórico é acumulado a partir de `tempoJogoMs`, q
 - `Jogador` guarda nome, posição, estado de vida, vitórias, quantidade de bombas ativas e o instante permitido para o próximo passo.
 - `Bomba` guarda posição, proprietário, alcance, instante em que foi colocada e se já explodiu.
 - `Chama` guarda a posição e o instante em que deve desaparecer.
+- `ParedeTemporaria` guarda posição, proprietário e instante de remoção da parede criada durante a rodada.
 - `Partida` reúne todo o estado mutável da rodada: mapa, jogadores, vetores dinâmicos, tempo, pausa, encerramento e teclas.
 - `RegistroHistorico` representa uma linha do `historico.csv`.
 

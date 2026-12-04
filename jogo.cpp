@@ -181,6 +181,9 @@ bool tecla(int k){
     SHORT estado=GetAsyncKeyState(k);
     return (estado&0x8000)!=0;
 }
+bool teclaShift(){
+    return tecla(VK_LSHIFT)||tecla(VK_RSHIFT);
+}
 bool confirmarAbandono(){
     return MessageBoxA(nullptr,"Deseja abandonar a partida?","Bomberman",MB_YESNO|MB_ICONQUESTION)==IDYES;
 }
@@ -217,7 +220,7 @@ void lerAcoes(Partida& p){
         tecla(VK_UP),tecla(VK_DOWN),tecla(VK_LEFT),
         tecla(VK_RIGHT),tecla(VK_RETURN)
     };
-    bool pAtual=tecla('P'),escAtual=tecla(VK_ESCAPE),parede1Atual=tecla('G'),parede2Atual=tecla(VK_SHIFT);
+    bool pAtual=tecla('P'),escAtual=tecla(VK_ESCAPE),parede1Atual=tecla('G'),parede2Atual=teclaShift();
     bool alguma=false;
 
     for(int i=0;i<10;i++)

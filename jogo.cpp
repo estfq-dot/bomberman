@@ -191,6 +191,8 @@ void limparTeclasDeMovimento(EstadoTeclas& teclas){
     for(int i=0;i<10;i++)
         teclas.anterior[i]=false;
     teclas.aguardandoSoltura=true;
+    teclas.parede1Anterior=false;
+    teclas.parede2Anterior=false;
 }
 // O quadro e sempre desenhado a partir do topo da JANELA visivel.
 void posicionarInicio(){HANDLE h=GetStdHandle(STD_OUTPUT_HANDLE);CONSOLE_SCREEN_BUFFER_INFO info;COORD c={0,0};if(GetConsoleScreenBufferInfo(h,&info)){c.Y=info.srWindow.Top;if(!SetConsoleCursorPosition(h,c))cout<<"\033[H";}else cout<<"\033[H";}
@@ -277,7 +279,7 @@ void lerAcoes(Partida& p){
 #endif
 }
 // Restaura o mapa original, limpa bombas/chamas e reinicia as posicoes da rodada.
-void iniciarRodada(Partida& p){copiarMatriz(p.mapa.original,p.mapa.celulas,p.mapa.linhas,p.mapa.colunas);liberarElementos(p);p.jogadores[0].linha=p.mapa.jogador1LinhaInicial;p.jogadores[0].coluna=p.mapa.jogador1ColunaInicial;p.jogadores[1].linha=p.mapa.jogador2LinhaInicial;p.jogadores[1].coluna=p.mapa.jogador2ColunaInicial;for(int i=0;i<2;i++){p.jogadores[i].vivo=true;p.jogadores[i].bombasAtivas=0;p.jogadores[i].paredesAtivas=0;p.jogadores[i].proximoPassoMs=0;}p.tempoJogoMs=0;p.pausada=false;p.abandonada=false;p.encerrada=false;p.teclas=EstadoTeclas();}
+void iniciarRodada(Partida& p){copiarMatriz(p.mapa.original,p.mapa.celulas,p.mapa.linhas,p.mapa.colunas);liberarElementos(p);p.jogadores[0].linha=p.mapa.jogador1LinhaInicial;p.jogadores[0].coluna=p.mapa.jogador1ColunaInicial;p.jogadores[1].linha=p.mapa.jogador2LinhaInicial;p.jogadores[1].coluna=p.mapa.jogador2ColunaInicial;for(int i=0;i<2;i++){p.jogadores[i].vivo=true;p.jogadores[i].bombasAtivas=0;p.jogadores[i].paredesAtivas=0;p.jogadores[i].direcaoLinha=0;p.jogadores[i].direcaoColuna=(i==0?1:-1);p.jogadores[i].proximoPassoMs=0;}p.tempoJogoMs=0;p.pausada=false;p.abandonada=false;p.encerrada=false;p.teclas=EstadoTeclas();}
 // Executa o ciclo em tempo real ate haver vencedor, empate, limite de tempo ou abandono.
 int jogarRodada(Partida& p){iniciarRodada(p);long long ultimo=agoraMs();while(!p.encerrada&&!p.abandonada){long long inicio=agoraMs();atualizarRelogio(&p,inicio,ultimo);if(!p.pausada)atualizarBombas(p,p.tempoJogoMs);lerAcoes(p);desenhar(p);if((!p.jogadores[0].vivo&&!p.jogadores[1].vivo)||p.tempoJogoMs>=DURACAO_RODADA_MS){p.encerrada=true;break;}if(!p.jogadores[0].vivo||!p.jogadores[1].vivo){p.encerrada=true;break;}esperarCiclo(inicio);}if(p.abandonada)return -1;if(p.jogadores[0].vivo&&!p.jogadores[1].vivo)return 0;if(p.jogadores[1].vivo&&!p.jogadores[0].vivo)return 1;return 2;}
 
